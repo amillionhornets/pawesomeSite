@@ -1,13 +1,11 @@
 import socket from "./file_transfer_socket.js";
 
-// Keep these in sync with BackendWeb.TransferChannel.
 const CHUNK_SIZE = 64 * 1024;
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
 let channel = null;
 let sending = false;
 const clientId = crypto.randomUUID();
-// Files other users are currently sending us, keyed by transfer id.
 const incoming = new Map();
 
 function setStatus(text) {
@@ -33,7 +31,6 @@ function percent(done, total) {
 
 function toBase64(bytes) {
     let binary = "";
-    // Spread in small pieces: one huge argument list overflows the call stack.
     for (let i = 0; i < bytes.length; i += 0x8000) {
         binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     }
@@ -49,7 +46,6 @@ function fromBase64(data) {
     return bytes;
 }
 
-// Push and wait for the server's reply, so chunks go out one at a time.
 function pushAndWait(target, event, payload) {
     return new Promise((resolve, reject) => {
         target.push(event, payload)
@@ -75,7 +71,6 @@ function joinRoom() {
     }
 
     if (channel && channel.topic === `transfer:${roomName}`) {
-        // Already in (or joining) this room; rejoining would compete for our own seat.
         return;
     }
 
@@ -94,13 +89,12 @@ function joinRoom() {
             setStatus(`Connected to room: ${roomName}`);
         })
         .receive("error", error => {
-            // Leave so the client stops retrying the join in the background.
             room.leave();
             if (channel === room) {
                 channel = null;
             }
             setStatus(error.reason === "room is full"
-                ? `Room ${roomName} is full! Only two people can be in a room.`
+                ? `Room ${roomName} is full !! Only two people can be in a room`
                 : `Failed to join room: ${JSON.stringify(error)}`);
         });
 
