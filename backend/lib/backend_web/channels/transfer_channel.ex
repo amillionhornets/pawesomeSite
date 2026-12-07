@@ -7,12 +7,24 @@ defmodule BackendWeb.TransferChannel do
   @max_file_size 100 * 1024 * 1024
   # 64 KiB of raw bytes is 87,384 base64 characters.
   @max_chunk_size 88_000
+  @max_room_size 2
 
   @impl true
   def join("transfer:" <> room_id, _payload, socket) do
-    socket = assign(socket, :room_id, room_id)
+    if take_seat(room_id) do
+      {:ok, assign(socket, :room_id, room_id)}
+    else
+      {:error, %{reason: "room is full"}}
+    end
+  end
 
-    {:ok, socket}
+  # A room has @max_room_size seats, each a unique key in the registry. Claiming
+  # a key is atomic, so two people joining at once cannot both get the last
+  # seat, and the registry frees the seat when this channel process exits.
+  defp take_seat(room_id) do
+    Enum.any?(1..@max_room_size, fn seat ->
+      match?({:ok, _pid}, Registry.register(Backend.TransferRooms, {room_id, seat}, nil))
+    end)
   end
 
   @impl true

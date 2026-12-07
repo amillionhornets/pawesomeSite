@@ -74,6 +74,11 @@ function joinRoom() {
         return;
     }
 
+    if (channel && channel.topic === `transfer:${roomName}`) {
+        // Already in (or joining) this room; rejoining would compete for our own seat.
+        return;
+    }
+
     if (channel) {
         channel.leave();
         for (const id of [...incoming.keys()]) {
@@ -81,14 +86,22 @@ function joinRoom() {
         }
     }
 
-    channel = socket.channel(`transfer:${roomName}`, {});
+    const room = socket.channel(`transfer:${roomName}`, {});
+    channel = room;
 
-    channel.join()
+    room.join()
         .receive("ok", () => {
             setStatus(`Connected to room: ${roomName}`);
         })
         .receive("error", error => {
-            setStatus(`Failed to join room: ${JSON.stringify(error)}`);
+            // Leave so the client stops retrying the join in the background.
+            room.leave();
+            if (channel === room) {
+                channel = null;
+            }
+            setStatus(error.reason === "room is full"
+                ? `Room ${roomName} is full! Only two people can be in a room.`
+                : `Failed to join room: ${JSON.stringify(error)}`);
         });
 
     channel.on("message", payload => {

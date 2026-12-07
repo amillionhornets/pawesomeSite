@@ -10,6 +10,26 @@ defmodule BackendWeb.TransferChannelTest do
     %{socket: socket}
   end
 
+  test "a room holds two people and frees the seat when one leaves", %{socket: first} do
+    join = fn ->
+      BackendWeb.FileTransferSocket
+      |> socket()
+      |> subscribe_and_join(BackendWeb.TransferChannel, "transfer:lobby")
+    end
+
+    assert {:ok, _, _second} = join.()
+    assert {:error, %{reason: "room is full"}} = join.()
+
+    Process.unlink(first.channel_pid)
+    ref = Process.monitor(first.channel_pid)
+    leave(first)
+    assert_receive {:DOWN, ^ref, _, _, _}
+    # The registry frees the seat just after the process exits.
+    Process.sleep(50)
+
+    assert {:ok, _, _third} = join.()
+  end
+
   test "message is broadcast to the room", %{socket: socket} do
     push(socket, "message", %{"message" => "hi", "sender" => "abc"})
     assert_broadcast "message", %{message: "hi", sender: "abc"}
