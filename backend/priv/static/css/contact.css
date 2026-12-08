@@ -10,9 +10,8 @@ form > input {
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 42%;
+    margin-right: 50%;
     font-size: 1.5rem;
 }
 
@@ -20,25 +19,22 @@ form > textarea {
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 42%;
+    margin-right: 50%;
     font-size: 1.5rem;
 }
 form > button {
     display: flex;
     justify-content: center;
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 42%;
+    margin-right: 50%;
     font-size: 1.5rem;
 }
 
 form > p {
     display: flex;
     justify-content: center;
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 42%;
+    margin-right: 50%;
     font-size: 2rem;
 }

@@ -1,12 +1,10 @@
 @font-face {
     font-family: pawesomeFont;
-    src: url(/fonts/ByteBounce.ttf);
+    src: url(../media/ByteBounce.ttf);
 }
 
 * {
-    margin: 0;
     font-family: pawesomeFont;
-    min-height: 100%;
 }
 
 /* Elements */
@@ -14,16 +12,18 @@
 body {
     background-color: rgb(22, 21, 21);
     color: white;
-    min-height: 100%;
 }
 
-footer {
-    display: block;
+nav {
     justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: fit-content;
-    
+    display: inline-flex;
+    width: 100%;
+    margin-top: 0;
+}
+
+nav > h1 {
+    padding-right: 25px;
+    color: rgb(247, 247, 56);
 }
 
 a {
@@ -32,26 +32,16 @@ a {
 }
 
 section {
-    display: block;
     font-size: 2rem;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 40%;
+    width: 30%;
     margin-bottom: 50px;
     padding: 10px;
 }
-
 
 /* Classes */
 
 .selected {
     color: rgb(224, 41, 41);
-}
-
-.sectionTitle {
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .butterfly {
@@ -62,25 +52,10 @@ section {
 
 /* Ids */
 
-#title > a {
-    margin-top: 5px;
-    margin-left: 10px;
-    display: inline;
-    position: absolute;
-    margin-bottom: 0;
-    color: rgb(224, 41, 41);
-}
-
-#navItems {
+#title {
     justify-content: center;
     display: inline-flex;
     width: 100%;
-    margin-top: 5px;
-    margin-bottom: 15px;
-}
-
-#navItems > h1 {
-    margin-top: 0;
-    padding-right: 25px;
-    color: rgb(247, 247, 56);
+    margin-bottom: 0;
+    color: rgb(162, 211, 226);
 }
