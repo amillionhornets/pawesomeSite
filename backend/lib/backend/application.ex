@@ -11,6 +11,8 @@ defmodule Backend.Application do
       BackendWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:backend, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Backend.PubSub},
+      # Holds the seats of each file transfer room (see BackendWeb.TransferChannel)
+      {Registry, keys: :unique, name: Backend.TransferRooms},
       # Start a worker by calling: Backend.Worker.start_link(arg)
       # {Backend.Worker, arg},
       # Start to serve requests, typically the last entry
